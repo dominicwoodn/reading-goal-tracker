@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading Goal Tracker</title>
+<style>
+body{font-family:Arial;background:#eff6ff;padding:25px}
+main{max-width:480px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#2563eb;color:white;border:0;cursor:pointer}
+.box{background:#dbeafe;padding:15px;border-radius:8px;margin:12px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Reading Goal Tracker</h1>
+<label>Daily Reading Goal (pages)</label>
+<input id="goal" type="number" min="1" value="30">
+<label>Pages Read Today</label>
+<input id="pages" type="number" min="0" value="0">
+<button id="save">Update Progress</button>
+<div class="box">
+<h3 id="progress">0 / 30 pages</h3>
+<progress id="bar" value="0" max="30" style="width:100%"></progress>
+<p id="remaining">30 pages remaining</p>
+</div>
+</main>
+<script>
+const goal=document.getElementById("goal");
+const pages=document.getElementById("pages");
+const bar=document.getElementById("bar");
+const progress=document.getElementById("progress");
+const remaining=document.getElementById("remaining");
+
+let data=JSON.parse(localStorage.getItem("readingGoal")||"null");
+if(data){
+goal.value=data.goal;
+pages.value=data.pages;
+}
+
+function render(){
+const g=Number(goal.value);
+const p=Number(pages.value);
+if(g<1||p<0)return;
+bar.max=g;
+bar.value=Math.min(p,g);
+progress.textContent=p+" / "+g+" pages";
+remaining.textContent=p>=g?"Daily reading goal completed!":
+(g-p)+" pages remaining";
+}
+document.getElementById("save").onclick=()=>{
+const g=Number(goal.value);
+const p=Number(pages.value);
+if(goal.value===""||pages.value===""||
+!Number.isInteger(g)||!Number.isInteger(p)||g<1||p<0){
+alert("Enter valid page numbers.");
+return;
+}
+localStorage.setItem("readingGoal",JSON.stringify({goal:g,pages:p}));
+render();
+};
+render();
+</script>
+</main>
+</body>
+</html>

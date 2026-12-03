@@ -10,3 +10,5 @@ A simple tool for tracking reading goals.
 
 ## Purpose
 To encourage regular reading habits.
+## Usage
+Set reading targets and record your progress toward completing them.

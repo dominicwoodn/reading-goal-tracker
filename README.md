@@ -12,3 +12,5 @@ A simple tool for tracking reading goals.
 To encourage regular reading habits.
 ## Usage
 Set reading targets and record your progress toward completing them.
+## Project Goals
+Encourage consistent progress toward personal reading goals.
